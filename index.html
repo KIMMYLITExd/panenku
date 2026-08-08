@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>PanenKu — Pencatatan Hasil Panen</title>
+<meta name="description" content="Catat hasil panen dengan mudah, data akurat, pertanian maju.">
+<meta name="theme-color" content="#2F6B3E">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌾</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="phone">
+
+  <!-- ============ SPLASH / AUTH ============ -->
+  <section class="view" id="view-splash">
+    <div class="splash-art" aria-hidden="true">
+      <svg viewBox="0 0 400 260" class="terrace-hero">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#EAF3E3"/>
+            <stop offset="100%" stop-color="#CFE3C4"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="260" fill="url(#sky)"/>
+        <path d="M0 190 Q60 160 130 185 T260 175 T400 195 V260 H0 Z" fill="#8FBE81"/>
+        <path d="M0 210 Q80 185 160 208 T320 200 T400 215 V260 H0 Z" fill="#6FA85E"/>
+        <path d="M0 235 Q100 218 200 236 T400 232 V260 H0 Z" fill="#4F8C42"/>
+        <circle cx="330" cy="55" r="26" fill="#F3D77A"/>
+      </svg>
+    </div>
+    <div class="splash-body">
+      <div class="brand-mark">
+        <div class="brand-ring"><span>🌾</span></div>
+        <h1>PANENKU</h1>
+        <p class="tagline-sm">Pencatatan Hasil Panen</p>
+      </div>
+      <p class="splash-copy">Catat hasil panen dengan mudah, data akurat, pertanian maju.</p>
+      <button class="btn btn-primary" id="btn-masuk">Masuk</button>
+      <button class="btn btn-ghost" id="btn-daftar">Daftar</button>
+    </div>
+  </section>
+
+  <!-- ============ BERANDA ============ -->
+  <section class="view" id="view-home">
+    <header class="topbar">
+      <button class="icon-btn" data-nav="profile" aria-label="Profil"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <div class="topbar-title">
+        <span class="eyebrow">Beranda</span>
+      </div>
+      <button class="icon-btn bell" aria-label="Notifikasi"><svg viewBox="0 0 24 24"><path d="M12 2a6 6 0 0 0-6 6v3.6c0 .5-.2 1-.6 1.4L4 15h16l-1.4-2c-.4-.4-.6-.9-.6-1.4V8a6 6 0 0 0-6-6Z"/><path d="M9.5 19a2.5 2.5 0 0 0 5 0"/></svg><i class="dot"></i></button>
+    </header>
+
+    <div class="scroll-area">
+      <p class="greeting">Selamat pagi, <span id="home-username">Petani</span> 👋</p>
+
+      <div class="summary-card">
+        <div class="summary-head">
+          <span class="summary-label">Ringkasan</span>
+          <select id="summary-period" class="pill-select">
+            <option value="month">Bulan Ini</option>
+            <option value="year">Tahun Ini</option>
+            <option value="all">Semua</option>
+          </select>
+        </div>
+        <div class="summary-grid">
+          <div class="summary-item">
+            <div class="summary-icon">🌾</div>
+            <b id="sum-weight">0 kg</b>
+            <span>Total Panen</span>
+          </div>
+          <div class="summary-item">
+            <div class="summary-icon">💰</div>
+            <b id="sum-value">Rp0</b>
+            <span>Total Nilai</span>
+          </div>
+          <div class="summary-item">
+            <div class="summary-icon">📦</div>
+            <b id="sum-count">0 Kali</b>
+            <span>Jumlah Panen</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="section-title">Menu Utama</p>
+      <div class="menu-grid">
+        <button class="menu-tile" data-nav="add">
+          <span class="menu-ico">➕</span>
+          <b>Catat Panen</b>
+          <small>Tambah data hasil panen</small>
+        </button>
+        <button class="menu-tile" data-nav="history">
+          <span class="menu-ico">🕒</span>
+          <b>Riwayat Panen</b>
+          <small>Lihat semua data panen</small>
+        </button>
+        <button class="menu-tile" data-nav="commodities">
+          <span class="menu-ico">🌱</span>
+          <b>Komoditas</b>
+          <small>Kelola jenis komoditas</small>
+        </button>
+        <button class="menu-tile" data-nav="report">
+          <span class="menu-ico">📊</span>
+          <b>Laporan</b>
+          <small>Lihat laporan dan grafik</small>
+        </button>
+      </div>
+
+      <div class="section-head">
+        <p class="section-title">Panen Terbaru</p>
+        <button class="link-btn" data-nav="history">Lihat Semua</button>
+      </div>
+      <div id="home-recent" class="entry-list"></div>
+      <div class="bottom-pad"></div>
+    </div>
+    <nav class="tabbar"></nav>
+  </section>
+
+  <!-- ============ CATAT PANEN ============ -->
+  <section class="view" id="view-add">
+    <header class="topbar">
+      <button class="icon-btn" data-back><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="topbar-title"><span class="eyebrow" id="add-title">Catat Panen</span></div>
+      <span class="icon-btn spacer"></span>
+    </header>
+    <form class="scroll-area form" id="form-add">
+      <label class="field">
+        <span>Komoditas</span>
+        <select id="f-komoditas" required></select>
+      </label>
+      <label class="field">
+        <span>Tanggal Panen</span>
+        <input type="date" id="f-tanggal" required>
+      </label>
+      <label class="field">
+        <span>Lokasi</span>
+        <input type="text" id="f-lokasi" placeholder="Contoh: Lembang Rantedada" required>
+      </label>
+      <div class="field-row">
+        <label class="field">
+          <span>Luas Lahan</span>
+          <div class="input-unit"><input type="number" id="f-luas" min="0" step="0.01" placeholder="0"><em>Ha</em></div>
+        </label>
+        <label class="field">
+          <span>Jumlah Panen</span>
+          <div class="input-unit"><input type="number" id="f-jumlah" min="0" step="0.1" required placeholder="0"><em>kg</em></div>
+        </label>
+      </div>
+      <label class="field">
+        <span>Harga Jual (per kg)</span>
+        <div class="input-unit unit-left"><em>Rp</em><input type="number" id="f-harga" min="0" step="1" required placeholder="0"></div>
+      </label>
+      <div class="total-box">
+        <span>Total Nilai</span>
+        <b id="f-total">Rp0</b>
+      </div>
+      <label class="field">
+        <span>Foto Hasil Panen (Opsional)</span>
+        <div class="photo-picker" id="photo-picker">
+          <img id="photo-preview" alt="" hidden>
+          <div class="photo-empty" id="photo-empty">
+            <span>📷</span>
+          </div>
+        </div>
+        <input type="file" id="f-foto" accept="image/*" hidden>
+      </label>
+      <label class="field">
+        <span>Catatan (Opsional)</span>
+        <textarea id="f-catatan" rows="3" placeholder="Tambahkan catatan..."></textarea>
+      </label>
+      <button type="submit" class="btn btn-primary" id="btn-save">Simpan</button>
+      <div class="bottom-pad"></div>
+    </form>
+  </section>
+
+  <!-- ============ RIWAYAT PANEN ============ -->
+  <section class="view" id="view-history">
+    <header class="topbar">
+      <button class="icon-btn" data-nav="home"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="topbar-title"><span class="eyebrow">Riwayat Panen</span></div>
+      <button class="icon-btn" aria-label="Filter"><svg viewBox="0 0 24 24"><path d="M4 5h16M7 12h10M10 19h4"/></svg></button>
+    </header>
+    <div class="scroll-area">
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" id="history-search" placeholder="Cari komoditas, lokasi, atau tanggal">
+      </div>
+      <div class="chip-row" id="history-filters"></div>
+      <div id="history-list" class="entry-list"></div>
+      <p class="empty-state" id="history-empty" hidden>Belum ada data panen yang cocok.</p>
+      <div class="bottom-pad"></div>
+    </div>
+    <nav class="tabbar"></nav>
+  </section>
+
+  <!-- ============ DETAIL PANEN ============ -->
+  <section class="view" id="view-detail">
+    <header class="topbar">
+      <button class="icon-btn" data-back><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="topbar-title"><span class="eyebrow">Detail Panen</span></div>
+      <div class="detail-actions">
+        <button class="icon-btn" id="btn-edit" aria-label="Edit"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+        <button class="icon-btn danger" id="btn-delete" aria-label="Hapus"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14"/></svg></button>
+      </div>
+    </header>
+    <div class="scroll-area">
+      <div class="detail-photo" id="detail-photo"></div>
+      <div class="detail-card">
+        <div class="detail-tag" id="detail-komoditas-tag"></div>
+        <dl class="detail-list">
+          <div><dt>📅 Tanggal Panen</dt><dd id="d-tanggal"></dd></div>
+          <div><dt>📍 Lokasi</dt><dd id="d-lokasi"></dd></div>
+          <div><dt>📐 Luas Lahan</dt><dd id="d-luas"></dd></div>
+          <div><dt>⚖️ Jumlah Panen</dt><dd id="d-jumlah"></dd></div>
+          <div><dt>💵 Harga Jual (per kg)</dt><dd id="d-harga"></dd></div>
+        </dl>
+        <div class="total-box">
+          <span>Total Nilai</span>
+          <b id="d-total"></b>
+        </div>
+        <div class="detail-note">
+          <dt>📝 Catatan</dt>
+          <dd id="d-catatan">—</dd>
+        </div>
+      </div>
+      <div class="bottom-pad"></div>
+    </div>
+  </section>
+
+  <!-- ============ LAPORAN ============ -->
+  <section class="view" id="view-report">
+    <header class="topbar">
+      <button class="icon-btn" data-nav="home"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <div class="topbar-title"><span class="eyebrow">Laporan</span></div>
+      <span class="icon-btn spacer"></span>
+    </header>
+    <div class="scroll-area">
+      <div class="seg-control" id="report-tabs">
+        <button class="seg-btn active" data-tab="ringkasan">Ringkasan</button>
+        <button class="seg-btn" data-tab="grafik">Grafik</button>
+        <button class="seg-btn" data-tab="komoditas">Komoditas</button>
+      </div>
+      <select id="report-period" class="pill-select block">
+        <option value="month">Bulan Ini</option>
+        <option value="year">Tahun Ini</option>
+        <option value="all">Semua</option>
+      </select>
+
+      <div class="report-panel" data-panel="ringkasan">
+        <div class="summary-grid mini">
+          <div class="summary-item">
+            <div class="summary-icon">🌾</div>
+            <b id="rep-weight">0 kg</b>
+            <span>Total Panen</span>
+          </div>
+          <div class="summary-item">
+            <div class="summary-icon">💰</div>
+            <b id="rep-value">Rp0</b>
+            <span>Total Nilai</span>
+          </div>
+          <div class="summary-item">
+            <div class="summary-icon">📦</div>
+            <b id="rep-count">0 Kali</b>
+            <span>Jumlah Panen</span>
+          </div>
+        </div>
+        <p class="section-title">Panen Terbaru</p>
+        <div id="rep-recent" class="entry-list"></div>
+      </div>
+
+      <div class="report-panel" data-panel="grafik" hidden>
+        <p class="section-title">Grafik Hasil Panen (kg)</p>
+        <div class="chart-card"><canvas id="chart-line" height="180"></canvas></div>
+      </div>
+
+      <div class="report-panel" data-panel="komoditas" hidden>
+        <p class="section-title">Panen per Komoditas</p>
+        <div class="chart-card donut-card">
+          <canvas id="chart-donut" height="180"></canvas>
+          <ul id="donut-legend" class="donut-legend"></ul>
+        </div>
+      </div>
+      <div class="bottom-pad"></div>
+    </div>
+    <nav class="tabbar"></nav>
+  </section>
+
+  <!-- ============ PROFIL ============ -->
+  <section class="view" id="view-profile">
+    <header class="topbar">
+      <button class="icon-btn" data-nav="home"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <div class="topbar-title"><span class="eyebrow">Profil</span></div>
+      <span class="icon-btn spacer"></span>
+    </header>
+    <div class="scroll-area">
+      <div class="profile-hero">
+        <div class="profile-avatar">🧑‍🌾</div>
+        <b id="profile-name">Petani Rantedada</b>
+        <span id="profile-email">petani@example.com</span>
+      </div>
+      <div class="menu-list">
+        <button class="menu-row" data-nav="profile-edit"><span>👤 Profil Saya</span><i>›</i></button>
+        <button class="menu-row" data-nav="commodities"><span>🌱 Kelola Komoditas</span><i>›</i></button>
+        <button class="menu-row" data-nav="settings"><span>⚙️ Pengaturan</span><i>›</i></button>
+        <button class="menu-row" id="btn-about"><span>ℹ️ Tentang Aplikasi</span><i>›</i></button>
+        <button class="menu-row" id="btn-help"><span>❓ Bantuan</span><i>›</i></button>
+      </div>
+      <div class="menu-list">
+        <button class="menu-row logout" id="btn-logout"><span>🚪 Keluar</span></button>
+      </div>
+      <div class="bottom-pad"></div>
+    </div>
+    <nav class="tabbar"></nav>
+  </section>
+
+  <!-- ============ PROFIL: EDIT ============ -->
+  <section class="view" id="view-profile-edit">
+    <header class="topbar">
+      <button class="icon-btn" data-back><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="topbar-title"><span class="eyebrow">Profil Saya</span></div>
+      <span class="icon-btn spacer"></span>
+    </header>
+    <form class="scroll-area form" id="form-profile">
+      <label class="field">
+        <span>Nama</span>
+        <input type="text" id="pf-name" required>
+      </label>
+      <label class="field">
+        <span>Email</span>
+        <input type="email" id="pf-email" required>
+      </label>
+      <label class="field">
+        <span>Lokasi Utama</span>
+        <input type="text" id="pf-location" placeholder="Contoh: Rantedada, Toraja">
+      </label>
+      <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+      <div class="bottom-pad"></div>
+    </form>
+  </section>
+
+  <!-- ============ KELOLA KOMODITAS ============ -->
+  <section class="view" id="view-commodities">
+    <header class="topbar">
+      <button class="icon-btn" data-back><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="topbar-title"><span class="eyebrow">Kelola Komoditas</span></div>
+      <span class="icon-btn spacer"></span>
+    </header>
+    <div class="scroll-area">
+      <div class="add-row">
+        <input type="text" id="new-commodity" placeholder="Nama komoditas baru">
+        <button id="btn-add-commodity" class="btn-small">Tambah</button>
+      </div>
+      <ul id="commodity-list" class="commodity-list"></ul>
+      <div class="bottom-pad"></div>
+    </div>
+  </section>
+
+  <!-- ============ PENGATURAN ============ -->
+  <section class="view" id="view-settings">
+    <header class="topbar">
+      <button class="icon-btn" data-back><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="topbar-title"><span class="eyebrow">Pengaturan</span></div>
+      <span class="icon-btn spacer"></span>
+    </header>
+    <div class="scroll-area">
+      <div class="menu-list">
+        <div class="menu-row static">
+          <span>🌙 Mode Gelap</span>
+          <label class="switch"><input type="checkbox" id="toggle-dark"><span class="slider"></span></label>
+        </div>
+        <div class="menu-row static">
+          <span>💱 Mata Uang</span>
+          <select id="setting-currency" class="pill-select">
+            <option value="IDR">Rupiah (Rp)</option>
+            <option value="MYR">Ringgit (RM)</option>
+            <option value="USD">Dolar ($)</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-ghost danger" id="btn-reset-data">Hapus Semua Data</button>
+      <div class="bottom-pad"></div>
+    </div>
+  </section>
+
+</div><!-- /.phone -->
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
